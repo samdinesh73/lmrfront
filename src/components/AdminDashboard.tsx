@@ -128,7 +128,7 @@ export function AdminDashboard({
     try {
       const res = await importLeadsCSVFile(file, autoDistribute);
       showToast(
-        `Successfully imported ${res.importedCount} leads into MySQL!`,
+        `Imported ${res.importedCount} leads into MySQL.`,
         'success'
       );
       await onRefresh();
@@ -163,17 +163,14 @@ export function AdminDashboard({
     a.click();
     document.body.removeChild(a);
     URL.revokeObjectURL(url);
-    showToast('Sample CSV downloaded! Upload it above to test import.', 'info');
+    showToast('Sample CSV downloaded.', 'info');
   }
 
   async function handleSeedDemoLeads() {
     setImporting(true);
     try {
       const res = await seedDemoLeads(autoDistribute);
-      showToast(
-        `Added ${res.importedCount} fresh LMR real estate leads!`,
-        'success'
-      );
+      showToast(`Added ${res.importedCount} demo leads.`, 'success');
       await onRefresh();
     } catch (err) {
       showToast(
@@ -231,7 +228,7 @@ export function AdminDashboard({
     if (selectedIds.length === 0) return;
     try {
       const res = await bulkDeleteLeads(selectedIds);
-      showToast(`Removed ${res.deletedCount} leads from CRM.`, 'info');
+      showToast(`Removed ${res.deletedCount} leads.`, 'info');
       setSelectedIds([]);
       await onRefresh();
     } catch (err) {
@@ -245,7 +242,7 @@ export function AdminDashboard({
   async function handleExportCSV() {
     try {
       await downloadCompleteCsvReport();
-      showToast('Complete CRM report exported to CSV!', 'success');
+      showToast('Complete CRM report exported.', 'success');
     } catch (err) {
       showToast(
         err instanceof Error ? err.message : 'Failed to export report.',
@@ -270,90 +267,77 @@ export function AdminDashboard({
     }
   }
 
-  const kpiCards = [
+  const kpiItems = [
     {
       label: 'Total Leads',
       value: kpis.totalLeads,
-      sub: 'All imported & manual',
-      accent: 'text-slate-900',
-      dot: 'bg-slate-900',
+      sub: 'Imported & manual',
+      tone: 'text-[#111827]',
     },
     {
-      label: 'Unassigned Pool',
+      label: 'Unassigned',
       value: kpis.unassignedLeads,
-      sub: 'Awaiting telecaller',
-      accent: 'text-amber-600',
-      dot: 'bg-amber-600',
+      sub: 'Awaiting allocation',
+      tone: 'text-[#78350f]',
     },
     {
       label: 'Follow-ups Today',
       value: kpis.dueToday,
       sub: 'Scheduled callbacks',
-      accent: 'text-indigo-600',
-      dot: 'bg-indigo-600',
+      tone: 'text-[#08306e]',
     },
     {
       label: 'Site Visits',
       value: kpis.siteVisits,
-      sub: 'Property walkthroughs',
-      accent: 'text-purple-600',
-      dot: 'bg-purple-600',
+      sub: 'Scheduled walkthroughs',
+      tone: 'text-[#08306e]',
     },
     {
       label: 'Deals Closed',
       value: kpis.closedDeals,
-      sub: 'Converted bookings',
-      accent: 'text-emerald-600',
-      dot: 'bg-emerald-600',
+      sub: 'Confirmed bookings',
+      tone: 'text-[#16732d]',
     },
   ];
 
   return (
-    <section className="space-y-6">
-      {/* KPI Cards */}
-      <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 sm:gap-4">
-        {kpiCards.map((k) => (
-          <div
-            key={k.label}
-            className="bg-white rounded-2xl border border-slate-200 shadow-xs p-4 flex flex-col justify-between"
-          >
-            <div className="flex items-center justify-between">
-              <span className="text-xs font-semibold text-slate-500">
-                {k.label}
-              </span>
-              <span className={`w-2 h-2 rounded-full ${k.dot}`} />
+    <section className="space-y-5">
+      {/* Unified KPI Strip */}
+      <div className="bg-white border border-[#dce1e7] rounded-[4px] grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 divide-y lg:divide-y-0 lg:divide-x divide-[#dce1e7]">
+        {kpiItems.map((k) => (
+          <div key={k.label} className="px-4 py-3.5">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#6b7280]">
+              {k.label}
             </div>
             <div
-              className={`my-2 text-2xl sm:text-3xl font-bold ${k.accent} tracking-tight`}
+              className={`mt-1 text-2xl font-semibold tabular-nums tracking-tight ${k.tone}`}
             >
               {k.value}
             </div>
-            <span className="text-[11px] text-slate-400">{k.sub}</span>
+            <div className="text-[11px] text-[#6b7280] mt-0.5">{k.sub}</div>
           </div>
         ))}
       </div>
 
-      {/* CSV Import & Telecaller Performance */}
-      <div className="grid grid-cols-1 lg:grid-cols-12 gap-6">
-        {/* CSV Import Panel */}
-        <div className="lg:col-span-7 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col justify-between">
+      {/* Top Operations Row: CSV Ingestion & Telecaller Roster */}
+      <div className="grid grid-cols-1 lg:grid-cols-12 gap-5">
+        {/* Bulk CSV Lead Import */}
+        <div className="lg:col-span-6 bg-white border border-[#dce1e7] rounded-[4px] p-4 sm:p-5 flex flex-col justify-between">
           <div>
-            <div className="flex flex-wrap items-center justify-between gap-2 mb-3">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#eceff3]">
               <div>
-                <h2 className="text-base font-bold text-slate-900 flex items-center gap-2">
-                  <span className="w-2 h-2 rounded-full bg-indigo-600" />
-                  Bulk Lead Import (.CSV)
+                <h2 className="text-sm font-semibold text-[#111827]">
+                  CSV Lead Import
                 </h2>
-                <p className="text-xs text-slate-500 mt-0.5">
-                  Upload property inquiries from portals (99acres, MagicBricks,
-                  Meta Ads) directly into MySQL.
+                <p className="text-xs text-[#6b7280] mt-0.5">
+                  Imports standard &amp; Meta Lead Ads columns into MySQL.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
+              <div className="flex items-center gap-1.5">
                 <button
                   type="button"
                   onClick={downloadSampleCSV}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-indigo-700 bg-indigo-50 hover:bg-indigo-100 px-3 py-1.5 rounded-lg border border-indigo-200/70 transition-colors"
+                  className="text-xs font-medium text-[#374151] hover:text-[#08306e] bg-white hover:bg-[#f6f7f9] px-2.5 py-1.5 rounded-[3px] border border-[#c7cfd9] transition-colors cursor-pointer"
                 >
                   Sample CSV
                 </button>
@@ -361,14 +345,13 @@ export function AdminDashboard({
                   type="button"
                   disabled={importing}
                   onClick={handleSeedDemoLeads}
-                  className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-700 bg-emerald-50 hover:bg-emerald-100 px-3 py-1.5 rounded-lg border border-emerald-200/70 transition-colors disabled:opacity-50"
+                  className="text-xs font-medium text-[#16732d] hover:bg-[#eef6f0] bg-white px-2.5 py-1.5 rounded-[3px] border border-[#b7d6bf] transition-colors disabled:opacity-50 cursor-pointer"
                 >
-                  + Load 6 Demo Leads
+                  +6 Demo Leads
                 </button>
               </div>
             </div>
 
-            {/* Drag & Drop Zone */}
             <div
               onClick={() => fileInputRef.current?.click()}
               onDragOver={(e) => {
@@ -382,10 +365,10 @@ export function AdminDashboard({
                 const file = e.dataTransfer.files[0];
                 if (file) handleFileUpload(file);
               }}
-              className={`mt-3 border-2 border-dashed rounded-xl p-6 text-center transition-all cursor-pointer group ${
+              className={`mt-3.5 border border-dashed rounded-[3px] px-4 py-6 text-center transition-colors cursor-pointer ${
                 dragOver
-                  ? 'border-indigo-500 bg-indigo-50/50'
-                  : 'border-slate-300 hover:border-indigo-500 bg-slate-50/70 hover:bg-indigo-50/30'
+                  ? 'border-[#08306e] bg-[#f4f6f9]'
+                  : 'border-[#c7cfd9] hover:border-[#08306e] bg-[#fafbfc]'
               }`}
             >
               <input
@@ -399,163 +382,137 @@ export function AdminDashboard({
                   e.target.value = '';
                 }}
               />
-              <div className="w-11 h-11 rounded-full bg-white border border-slate-200 shadow-xs mx-auto flex items-center justify-center text-indigo-600 group-hover:scale-105 transition-transform">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M7 16a4 4 0 01-.88-7.903A5 5 0 1115.9 6L16 6a5 5 0 011 9.9M15 13l-3-3m0 0l-3 3m3-3v12"
-                  />
-                </svg>
-              </div>
-              <p className="mt-2.5 text-sm font-semibold text-slate-800">
+              <p className="text-xs font-medium text-[#111827]">
                 {importing
                   ? 'Importing CSV leads to database...'
-                  : 'Drop your .csv file here, or click to browse'}
+                  : 'Drop a .csv file here, or click to select from computer'}
               </p>
-              <p className="mt-1 text-xs text-slate-500">
-                Auto-detects columns:{' '}
-                <code className="bg-slate-200/70 px-1.5 py-0.5 rounded text-slate-700">
-                  Name, Phone, Property Interest, Budget, Location, Source
-                </code>
+              <p className="mt-1 text-[11px] text-[#6b7280]">
+                All standard &amp; custom questionnaire columns are stored and viewable.
               </p>
             </div>
           </div>
 
-          <div className="mt-4 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
-            <label className="inline-flex items-center gap-2 text-xs text-slate-600 cursor-pointer select-none">
+          <div className="mt-3.5 pt-3 border-t border-[#eceff3] flex flex-wrap items-center justify-between gap-2">
+            <label className="inline-flex items-center gap-2 text-xs text-[#4b5563] cursor-pointer select-none">
               <input
                 type="checkbox"
                 checked={autoDistribute}
                 onChange={(e) => setAutoDistribute(e.target.checked)}
-                className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4"
+                className="rounded-[2px] border-[#c7cfd9] accent-[#08306e] w-3.5 h-3.5"
               />
-              <span>
-                Auto-distribute imported leads evenly among active telecallers
-              </span>
+              <span>Auto-distribute evenly among active telecallers</span>
             </label>
             <button
               type="button"
               onClick={() => setAddLeadOpen(true)}
-              className="text-xs font-semibold text-slate-700 hover:text-indigo-600"
+              className="text-xs font-medium text-[#08306e] hover:underline cursor-pointer"
             >
-              + Add Single Lead Manually
+              + Add lead manually
             </button>
           </div>
         </div>
 
-        {/* Telecaller Performance */}
-        <div className="lg:col-span-5 bg-white rounded-2xl border border-slate-200 shadow-xs p-5 flex flex-col">
-          <div className="flex items-center justify-between mb-3">
+        {/* Telecaller Roster & Activity Table */}
+        <div className="lg:col-span-6 bg-white border border-[#dce1e7] rounded-[4px] flex flex-col overflow-hidden">
+          <div className="px-4 sm:px-5 py-3.5 border-b border-[#eceff3] flex items-center justify-between gap-2">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
-                Telecaller Performance
+              <h2 className="text-sm font-semibold text-[#111827]">
+                Telecaller Roster &amp; Activity
               </h2>
-              <p className="text-xs text-slate-500">
-                Live calling activity, follow-ups & deal closures
+              <p className="text-xs text-[#6b7280] mt-0.5">
+                Calling output, active pipeline, and closures per agent
               </p>
             </div>
             <button
               type="button"
               onClick={() => setAddAgentOpen(true)}
-              className="text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50 px-2.5 py-1.5 rounded-lg"
+              className="text-xs font-medium text-white bg-[#08306e] hover:bg-[#062554] px-3 py-1.5 rounded-[3px] transition-colors cursor-pointer"
             >
               + Add Agent
             </button>
           </div>
 
-          <div className="space-y-3 flex-1 overflow-y-auto max-h-64 pr-1">
-            {agents.length === 0 ? (
-              <p className="text-xs text-slate-400 italic py-4 text-center">
-                No telecallers added yet.
-              </p>
-            ) : (
-              agents.map((agent) => (
-                <div
-                  key={agent.id}
-                  className={`p-3.5 rounded-xl border flex flex-col gap-2 ${
-                    agent.isActive
-                      ? 'bg-slate-50 border-slate-200/80'
-                      : 'bg-slate-100/70 border-slate-200 opacity-70'
-                  }`}
-                >
-                  <div className="flex items-center justify-between gap-2">
-                    <div className="flex items-center gap-2">
-                      <div className="w-7 h-7 rounded-full bg-indigo-100 text-indigo-700 font-bold text-xs flex items-center justify-center">
-                        {agent.name.charAt(0)}
-                      </div>
-                      <div>
-                        <div className="text-xs font-bold text-slate-900">
+          <div className="flex-1 overflow-x-auto max-h-[220px]">
+            <table className="w-full text-left border-collapse">
+              <thead className="bg-[#f1f4f7] border-b border-[#dce1e7] text-[11px] font-semibold uppercase tracking-wider text-[#4b5563] sticky top-0">
+                <tr>
+                  <th className="py-2 pl-4 pr-2">Agent</th>
+                  <th className="py-2 px-2 text-right">Leads</th>
+                  <th className="py-2 px-2 text-right">Calls</th>
+                  <th className="py-2 px-2 text-right">Visits</th>
+                  <th className="py-2 px-2 text-right">Closed</th>
+                  <th className="py-2 pl-2 pr-4 text-right">State</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#eceff3] text-xs">
+                {agents.length === 0 ? (
+                  <tr>
+                    <td
+                      colSpan={6}
+                      className="py-6 text-center text-[#6b7280] italic"
+                    >
+                      No telecallers added yet.
+                    </td>
+                  </tr>
+                ) : (
+                  agents.map((agent) => (
+                    <tr
+                      key={agent.id}
+                      className={agent.isActive ? '' : 'opacity-60 bg-[#fafbfc]'}
+                    >
+                      <td className="py-2.5 pl-4 pr-2">
+                        <div className="font-medium text-[#111827]">
                           {agent.name}
                         </div>
-                        <div className="text-[11px] text-slate-500">
-                          {agent.email} • {agent.stats.assignedCount} Assigned
+                        <div className="text-[11px] text-[#6b7280]">
+                          {agent.email}
                         </div>
-                      </div>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => handleToggleAgentStatus(agent)}
-                      className={`text-[10px] font-semibold px-2 py-1 rounded-md border ${
-                        agent.isActive
-                          ? 'bg-emerald-50 text-emerald-700 border-emerald-200'
-                          : 'bg-slate-200 text-slate-600 border-slate-300'
-                      }`}
-                    >
-                      {agent.isActive ? 'Active' : 'Inactive'}
-                    </button>
-                  </div>
-
-                  <div className="grid grid-cols-4 gap-1.5 pt-1 text-center">
-                    <div className="bg-white rounded-lg py-1.5 px-1 border border-slate-100">
-                      <div className="text-xs font-bold text-slate-800">
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums font-medium text-[#111827]">
+                        {agent.stats.assignedCount}
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums text-[#374151]">
                         {agent.stats.callsMade}
-                      </div>
-                      <div className="text-[10px] text-slate-400">Calls</div>
-                    </div>
-                    <div className="bg-white rounded-lg py-1.5 px-1 border border-slate-100">
-                      <div className="text-xs font-bold text-amber-600">
-                        {agent.stats.activeCount}
-                      </div>
-                      <div className="text-[10px] text-slate-400">Active</div>
-                    </div>
-                    <div className="bg-white rounded-lg py-1.5 px-1 border border-slate-100">
-                      <div className="text-xs font-bold text-purple-600">
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums text-[#08306e] font-medium">
                         {agent.stats.siteVisitsCount}
-                      </div>
-                      <div className="text-[10px] text-slate-400">Visits</div>
-                    </div>
-                    <div className="bg-white rounded-lg py-1.5 px-1 border border-slate-100">
-                      <div className="text-xs font-bold text-emerald-600">
+                      </td>
+                      <td className="py-2.5 px-2 text-right tabular-nums text-[#16732d] font-semibold">
                         {agent.stats.closedCount}
-                      </div>
-                      <div className="text-[10px] text-slate-400">Closed</div>
-                    </div>
-                  </div>
-                </div>
-              ))
-            )}
+                      </td>
+                      <td className="py-2.5 pl-2 pr-4 text-right">
+                        <button
+                          type="button"
+                          onClick={() => handleToggleAgentStatus(agent)}
+                          className={`text-[11px] font-medium px-2 py-0.5 rounded-[3px] border cursor-pointer ${
+                            agent.isActive
+                              ? 'bg-[#eef6f0] text-[#16732d] border-[#b7d6bf]'
+                              : 'bg-[#f3f4f6] text-[#4b5563] border-[#d1d5db]'
+                          }`}
+                        >
+                          {agent.isActive ? 'Active' : 'Inactive'}
+                        </button>
+                      </td>
+                    </tr>
+                  ))
+                )}
+              </tbody>
+            </table>
           </div>
         </div>
       </div>
 
-      {/* Master Lead Table */}
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-xs overflow-hidden">
-        <div className="p-5 border-b border-slate-200 space-y-4">
+      {/* Master Lead Directory */}
+      <div className="bg-white border border-[#dce1e7] rounded-[4px] overflow-hidden">
+        <div className="p-4 sm:p-5 border-b border-[#dce1e7] space-y-3.5">
           <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
             <div>
-              <h2 className="text-base font-bold text-slate-900">
-                Complete Lead Master & Assignment Control
+              <h2 className="text-sm font-semibold text-[#111827]">
+                Lead Directory &amp; Assignment
               </h2>
-              <p className="text-xs text-slate-500">
-                Assign leads to telecallers, inspect live call logs, and export
-                complete LMR CRM reports.
+              <p className="text-xs text-[#6b7280] mt-0.5">
+                Click any row to view full property details, CSV columns, call logs, and audio recordings.
               </p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
@@ -563,10 +520,10 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={() => setShowCsvColumns((v) => !v)}
-                  className={`inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold border transition-colors ${
+                  className={`px-3 py-1.5 rounded-[3px] text-xs font-medium border transition-colors cursor-pointer ${
                     showCsvColumns
-                      ? 'bg-indigo-50 text-indigo-700 border-indigo-200'
-                      : 'bg-white text-slate-600 border-slate-200 hover:bg-slate-50'
+                      ? 'bg-[#f4f6f9] text-[#08306e] border-[#cdd6e4]'
+                      : 'bg-white text-[#4b5563] border-[#c7cfd9] hover:bg-[#f6f7f9]'
                   }`}
                 >
                   {showCsvColumns ? 'Hide' : 'Show'} Extra CSV Columns (
@@ -576,25 +533,25 @@ export function AdminDashboard({
               <button
                 type="button"
                 onClick={() => setStorageOpen(true)}
-                className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-white text-slate-700 border border-slate-200 hover:bg-slate-50 transition-colors"
+                className="px-3 py-1.5 rounded-[3px] text-xs font-medium bg-white text-[#374151] border border-[#c7cfd9] hover:bg-[#f6f7f9] transition-colors cursor-pointer"
               >
                 Recording Storage
               </button>
               <button
                 type="button"
                 onClick={handleExportCSV}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-slate-900 hover:bg-slate-800 text-white shadow-xs transition-colors"
+                className="px-3.5 py-1.5 rounded-[3px] text-xs font-medium bg-[#08306e] hover:bg-[#062554] text-white transition-colors cursor-pointer"
               >
-                Export Complete Data (.CSV)
+                Export Complete CSV
               </button>
             </div>
           </div>
 
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3 pt-1">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
             <div className="flex flex-wrap items-center gap-2 flex-1">
-              <div className="relative flex-1 min-w-[200px] max-w-xs">
+              <div className="relative flex-1 min-w-[220px] max-w-xs">
                 <svg
-                  className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+                  className="w-3.5 h-3.5 text-[#9ca3af] absolute left-3 top-1/2 -translate-y-1/2"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2"
@@ -610,15 +567,15 @@ export function AdminDashboard({
                   type="text"
                   value={searchQuery}
                   onChange={(e) => setSearchQuery(e.target.value)}
-                  placeholder="Search name, phone, project..."
-                  className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+                  placeholder="Search name, phone, email, project..."
+                  className="w-full pl-8 pr-3 py-1.5 text-xs sm:text-sm bg-white border border-[#c7cfd9] rounded-[3px] text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#08306e]"
                 />
               </div>
 
               <select
                 value={statusFilter}
                 onChange={(e) => setStatusFilter(e.target.value)}
-                className="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="px-3 py-1.5 text-xs sm:text-sm bg-white border border-[#c7cfd9] rounded-[3px] text-[#111827] focus:outline-none focus:border-[#08306e]"
               >
                 <option value="ALL">All Statuses</option>
                 <option value="NEW">New</option>
@@ -632,7 +589,7 @@ export function AdminDashboard({
               <select
                 value={agentFilter}
                 onChange={(e) => setAgentFilter(e.target.value)}
-                className="px-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500"
+                className="px-3 py-1.5 text-xs sm:text-sm bg-white border border-[#c7cfd9] rounded-[3px] text-[#111827] focus:outline-none focus:border-[#08306e]"
               >
                 <option value="ALL">All Telecallers</option>
                 <option value="UNASSIGNED">Unassigned Only</option>
@@ -645,14 +602,14 @@ export function AdminDashboard({
             </div>
 
             {selectedIds.length > 0 && (
-              <div className="flex items-center gap-2 bg-indigo-50 border border-indigo-200 px-3 py-1.5 rounded-xl">
-                <span className="text-xs font-bold text-indigo-800">
+              <div className="flex flex-wrap items-center gap-2 bg-[#f4f6f9] border border-[#cdd6e4] px-3 py-1.5 rounded-[3px]">
+                <span className="text-xs font-semibold text-[#08306e] tabular-nums">
                   {selectedIds.length} selected
                 </span>
                 <select
                   value={bulkAgentId}
                   onChange={(e) => setBulkAgentId(e.target.value)}
-                  className="text-xs bg-white border border-indigo-200 rounded-lg px-2 py-1.5 font-medium text-slate-800 focus:outline-none"
+                  className="text-xs bg-white border border-[#c7cfd9] rounded-[3px] px-2 py-1 text-[#111827] focus:outline-none focus:border-[#08306e]"
                 >
                   <option value="">-- Unassign --</option>
                   {activeAgents.map((a) => (
@@ -664,14 +621,14 @@ export function AdminDashboard({
                 <button
                   type="button"
                   onClick={handleBulkAssign}
-                  className="text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white px-3 py-1.5 rounded-lg transition-colors"
+                  className="text-xs font-medium bg-[#08306e] hover:bg-[#062554] text-white px-2.5 py-1 rounded-[3px] transition-colors cursor-pointer"
                 >
-                  Assign Selected
+                  Assign
                 </button>
                 <button
                   type="button"
                   onClick={handleBulkDelete}
-                  className="text-xs font-semibold text-rose-600 hover:bg-rose-100 px-2 py-1.5 rounded-lg transition-colors"
+                  className="text-xs font-medium text-[#991b1b] hover:bg-[#fef2f2] px-2 py-1 rounded-[3px] transition-colors cursor-pointer"
                 >
                   Delete
                 </button>
@@ -683,90 +640,93 @@ export function AdminDashboard({
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-slate-50/90 border-b border-slate-200 text-[11px] font-semibold uppercase tracking-wider text-slate-500">
-                <th className="py-3 pl-5 pr-2 w-10">
+              <tr className="bg-[#f1f4f7] border-b border-[#dce1e7] text-[11px] font-semibold uppercase tracking-wider text-[#4b5563]">
+                <th className="py-2.5 pl-4 pr-2 w-10">
                   <input
                     type="checkbox"
                     checked={allVisibleSelected}
                     onChange={(e) => toggleSelectAll(e.target.checked)}
-                    className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                    className="rounded-[2px] border-[#c7cfd9] accent-[#08306e] w-3.5 h-3.5 cursor-pointer"
                   />
                 </th>
-                <th className="py-3 px-3">Lead / Contact</th>
-                <th className="py-3 px-3">Property & Budget</th>
-                <th className="py-3 px-3">Status</th>
-                <th className="py-3 px-3">Assigned Telecaller</th>
-                <th className="py-3 px-3">Next Follow-up</th>
-                <th className="py-3 px-3">Latest Call Note</th>
+                <th className="py-2.5 px-3">Lead / Contact</th>
+                <th className="py-2.5 px-3">Property &amp; Budget</th>
+                <th className="py-2.5 px-3">Status</th>
+                <th className="py-2.5 px-3">Assigned To</th>
+                <th className="py-2.5 px-3">Next Follow-up</th>
+                <th className="py-2.5 px-3">Latest Note</th>
                 {showCsvColumns &&
                   extraCsvColumns.map((col) => (
                     <th
                       key={col.key}
-                      className="py-3 px-3 min-w-[150px] max-w-[220px] bg-indigo-50/50 text-indigo-800"
+                      className="py-2.5 px-3 min-w-[150px] max-w-[220px] border-l border-[#e4e8ee] text-[#08306e]"
                     >
                       {col.label}
                     </th>
                   ))}
-                <th className="py-3 pl-3 pr-5 text-right">History</th>
+                <th className="py-2.5 pl-3 pr-4 text-right">Details</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-slate-100 text-sm">
+            <tbody className="divide-y divide-[#eceff3] text-sm">
               {filteredLeads.map((lead) => {
                 const isChecked = selectedIds.includes(lead.id);
                 const latestLog = lead.callLogs?.[0] || null;
                 const dueToday = isTodayIso(lead.nextFollowUp);
+                const hasRecording = lead.callLogs?.some((l) => l.recordingPath);
 
                 return (
                   <tr
                     key={lead.id}
                     onClick={() => setDetailsLead(lead)}
-                    className={`cursor-pointer hover:bg-slate-50/80 transition-colors ${
-                      isChecked ? 'bg-indigo-50/40' : ''
+                    className={`cursor-pointer transition-colors ${
+                      isChecked
+                        ? 'bg-[#f4f6f9]'
+                        : 'hover:bg-[#fafbfc]'
                     }`}
                   >
                     <td
-                      className="py-3.5 pl-5 pr-2"
+                      className="py-3 pl-4 pr-2"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <input
                         type="checkbox"
                         checked={isChecked}
                         onChange={(e) => toggleOne(lead.id, e.target.checked)}
-                        className="rounded border-slate-300 text-indigo-600 focus:ring-indigo-500 w-4 h-4 cursor-pointer"
+                        className="rounded-[2px] border-[#c7cfd9] accent-[#08306e] w-3.5 h-3.5 cursor-pointer"
                       />
                     </td>
-                    <td className="py-3.5 px-3">
-                      <div className="font-semibold text-slate-900 hover:text-indigo-600 text-xs sm:text-sm">
+                    <td className="py-3 px-3">
+                      <div className="font-medium text-[#111827] hover:text-[#08306e] text-xs sm:text-sm">
                         {lead.name}
                       </div>
-                      <div className="text-xs text-slate-500 flex items-center gap-1.5 mt-0.5">
+                      <div className="text-xs text-[#4b5563] tabular-nums flex items-center gap-1.5 mt-0.5">
                         <span>{lead.phone}</span>
-                        <span className="text-[10px] px-1.5 py-0.5 bg-slate-100 text-slate-600 rounded">
+                        <span className="text-[10px] px-1.5 py-0.2 bg-[#f1f4f7] text-[#4b5563] border border-[#dce1e7] rounded-[2px]">
                           {lead.source}
                         </span>
                       </div>
                       {lead.email && (
-                        <div className="text-[11px] text-indigo-600 mt-0.5 truncate max-w-[200px]">
+                        <div className="text-[11px] text-[#6b7280] mt-0.5 truncate max-w-[200px]">
                           {lead.email}
                         </div>
                       )}
                     </td>
-                    <td className="py-3.5 px-3">
-                      <div className="text-xs font-medium text-slate-800">
+                    <td className="py-3 px-3">
+                      <div className="text-xs font-medium text-[#111827]">
                         {lead.propertyInterest}
                       </div>
-                      <div className="text-[11px] text-slate-500 mt-0.5">
-                        <span className="font-semibold text-emerald-700">
+                      <div className="text-[11px] text-[#6b7280] mt-0.5">
+                        <span className="font-semibold text-[#16732d]">
                           {lead.budget}
                         </span>{' '}
-                        • {lead.location}
+                        · {lead.location}
                       </div>
                     </td>
-                    <td className="py-3.5 px-3">
+                    <td className="py-3 px-3">
                       <StatusBadge status={lead.status} />
                     </td>
                     <td
-                      className="py-3.5 px-3"
+                      className="py-3 px-3"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <select
@@ -774,10 +734,10 @@ export function AdminDashboard({
                         onChange={(e) =>
                           handleSingleAssign(lead, e.target.value)
                         }
-                        className={`text-xs font-medium rounded-lg px-2.5 py-1.5 border focus:outline-none focus:ring-2 focus:ring-indigo-500 ${
+                        className={`text-xs rounded-[3px] px-2 py-1 border focus:outline-none focus:border-[#08306e] ${
                           lead.assignedToId
-                            ? 'bg-white border-slate-200 text-slate-800'
-                            : 'bg-amber-50 border-amber-200 text-amber-800'
+                            ? 'bg-white border-[#c7cfd9] text-[#111827]'
+                            : 'bg-[#faf8f4] border-[#e5dcc8] text-[#78350f]'
                         }`}
                       >
                         <option value="">-- Unassigned --</option>
@@ -788,40 +748,38 @@ export function AdminDashboard({
                         ))}
                       </select>
                     </td>
-                    <td className="py-3.5 px-3 text-xs">
+                    <td className="py-3 px-3 text-xs tabular-nums">
                       {lead.nextFollowUp ? (
                         <span
-                          className={`inline-flex items-center gap-1 font-medium ${
+                          className={
                             dueToday
-                              ? 'text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md'
-                              : 'text-slate-600'
-                          }`}
+                              ? 'font-semibold text-[#08306e]'
+                              : 'text-[#4b5563]'
+                          }
                         >
                           {formatDisplayDateTime(lead.nextFollowUp)}
                         </span>
                       ) : (
-                        <span className="text-slate-400 italic">
-                          Not scheduled
-                        </span>
+                        <span className="text-[#9ca3af]">—</span>
                       )}
                     </td>
-                    <td className="py-3.5 px-3 max-w-xs">
+                    <td className="py-3 px-3 max-w-xs">
                       {latestLog ? (
                         <div>
                           <div
-                            className="text-xs text-slate-700 line-clamp-2"
+                            className="text-xs text-[#374151] line-clamp-2"
                             title={latestLog.note}
                           >
                             {latestLog.note}
                           </div>
-                          <div className="text-[10px] text-slate-400 mt-0.5">
-                            By {latestLog.agentName} •{' '}
+                          <div className="text-[10px] text-[#6b7280] mt-0.5">
+                            {latestLog.agentName} ·{' '}
                             {formatDisplayDateTime(latestLog.calledAt)}
                           </div>
                         </div>
                       ) : (
-                        <span className="text-xs text-slate-400">
-                          Awaiting first call
+                        <span className="text-xs text-[#9ca3af]">
+                          No calls yet
                         </span>
                       )}
                     </td>
@@ -833,28 +791,34 @@ export function AdminDashboard({
                         return (
                           <td
                             key={col.key}
-                            className="py-3.5 px-3 text-xs text-slate-700 bg-indigo-50/15 max-w-[220px]"
+                            className="py-3 px-3 text-xs text-[#374151] border-l border-[#f1f4f7] max-w-[220px]"
                           >
                             {match?.value ? (
                               <span className="line-clamp-2" title={match.value}>
                                 {match.value}
                               </span>
                             ) : (
-                              <span className="text-slate-300">—</span>
+                              <span className="text-[#9ca3af]">—</span>
                             )}
                           </td>
                         );
                       })}
                     <td
-                      className="py-3.5 pl-3 pr-5 text-right whitespace-nowrap"
+                      className="py-3 pl-3 pr-4 text-right whitespace-nowrap"
                       onClick={(e) => e.stopPropagation()}
                     >
                       <button
                         type="button"
                         onClick={() => setDetailsLead(lead)}
-                        className="inline-flex items-center gap-1 text-xs font-semibold text-indigo-600 hover:text-indigo-800 bg-indigo-50/70 hover:bg-indigo-100 px-2.5 py-1.5 rounded-lg transition-colors"
+                        className="inline-flex items-center gap-1.5 text-xs font-medium text-[#08306e] hover:bg-[#f4f6f9] border border-[#cdd6e4] px-2.5 py-1 rounded-[3px] transition-colors cursor-pointer"
                       >
-                        Details ({lead.callLogs.length})
+                        <span>View ({lead.callLogs.length})</span>
+                        {hasRecording && (
+                          <span
+                            title="Has call recording"
+                            className="w-1.5 h-1.5 rounded-full bg-[#16732d]"
+                          />
+                        )}
                       </button>
                     </td>
                   </tr>
@@ -865,13 +829,12 @@ export function AdminDashboard({
         </div>
 
         {filteredLeads.length === 0 && (
-          <div className="py-12 px-4 text-center">
-            <h3 className="text-sm font-semibold text-slate-900">
+          <div className="py-10 px-4 text-center">
+            <p className="text-sm font-medium text-[#111827]">
               No matching leads found
-            </h3>
-            <p className="text-xs text-slate-500 mt-1">
-              Adjust your filters or upload a CSV file above to import property
-              leads.
+            </p>
+            <p className="text-xs text-[#6b7280] mt-1">
+              Adjust your search filters or import a CSV file above.
             </p>
           </div>
         )}

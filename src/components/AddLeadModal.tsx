@@ -45,7 +45,7 @@ export function AddLeadModal({
         assignedToId: assignedToId ? Number(assignedToId) : null,
       });
 
-      showToast(`Added new lead: ${name.trim()}`, 'success');
+      showToast(`Added lead: ${name.trim()}`, 'success');
       setName('');
       setPhone('');
       setEmail('');
@@ -66,24 +66,24 @@ export function AddLeadModal({
   }
 
   return (
-    <div className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-md w-full overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">
-            Add New Real Estate Lead
+    <div className="fixed inset-0 z-40 bg-[#0f172a]/40 flex items-center justify-center p-4">
+      <div className="bg-white border border-[#c7cfd9] border-t-[3px] border-t-[#08306e] rounded-[4px] shadow-lg max-w-md w-full overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#dce1e7] flex items-center justify-between bg-[#fafbfc]">
+          <h3 className="text-sm font-semibold text-[#111827]">
+            Add New Lead
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+            className="p-1 rounded-[3px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
           >
             ✕
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-[#374151] mb-1">
               Client Name *
             </label>
             <input
@@ -92,13 +92,13 @@ export function AddLeadModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Arjun Mehta"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
             />
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Phone Number *
               </label>
               <input
@@ -106,12 +106,12 @@ export function AddLeadModal({
                 required
                 value={phone}
                 onChange={(e) => setPhone(e.target.value)}
-                placeholder="e.g., +91 98401 22334"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                placeholder="+91 98401 22334"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Email
               </label>
               <input
@@ -119,14 +119,14 @@ export function AddLeadModal({
                 value={email}
                 onChange={(e) => setEmail(e.target.value)}
                 placeholder="client@email.com"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Property Interest
               </label>
               <input
@@ -134,11 +134,11 @@ export function AddLeadModal({
                 value={propertyInterest}
                 onChange={(e) => setPropertyInterest(e.target.value)}
                 placeholder="e.g., 3 BHK Villa"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Budget
               </label>
               <input
@@ -146,36 +146,36 @@ export function AddLeadModal({
                 value={budget}
                 onChange={(e) => setBudget(e.target.value)}
                 placeholder="e.g., ₹1.5 Cr"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-3">
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Location
               </label>
               <input
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="e.g., ECR / Anna Nagar"
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                placeholder="e.g., Thanjavur"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
               />
             </div>
             <div>
-              <label className="block text-xs font-semibold text-slate-700 mb-1">
+              <label className="block text-xs font-medium text-[#374151] mb-1">
                 Assign To
               </label>
               <select
                 value={assignedToId}
                 onChange={(e) => setAssignedToId(e.target.value)}
-                className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+                className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none bg-white"
               >
                 <option value="">Unassigned (Admin Pool)</option>
                 {agents.map((a) => (
-                  <option key={a.id} value={a.id}>
+                  <option key={a.id} value={String(a.id)}>
                     {a.name}
                   </option>
                 ))}
@@ -187,14 +187,14 @@ export function AddLeadModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-600"
+              className="px-3.5 py-1.5 rounded-[3px] text-xs font-medium text-[#4b5563] border border-[#c7cfd9] bg-white hover:bg-[#f6f7f9] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="px-4 py-1.5 rounded-[3px] text-xs font-medium bg-[#08306e] text-white hover:bg-[#062554] disabled:opacity-60 cursor-pointer"
             >
               {saving ? 'Creating...' : 'Create Lead'}
             </button>

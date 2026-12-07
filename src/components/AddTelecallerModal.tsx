@@ -53,24 +53,24 @@ export function AddTelecallerModal({
   }
 
   return (
-    <div className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4">
-      <div className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-sm w-full overflow-hidden">
-        <div className="px-6 py-4 border-b border-slate-200 flex items-center justify-between">
-          <h3 className="text-base font-bold text-slate-900">
+    <div className="fixed inset-0 z-40 bg-[#0f172a]/40 flex items-center justify-center p-4">
+      <div className="bg-white border border-[#c7cfd9] border-t-[3px] border-t-[#08306e] rounded-[4px] shadow-lg max-w-sm w-full overflow-hidden">
+        <div className="px-5 py-3.5 border-b border-[#dce1e7] flex items-center justify-between bg-[#fafbfc]">
+          <h3 className="text-sm font-semibold text-[#111827]">
             Add Telecaller Agent
           </h3>
           <button
             type="button"
             onClick={onClose}
-            className="p-1.5 rounded-lg text-slate-400 hover:text-slate-700"
+            className="p-1 rounded-[3px] text-[#6b7280] hover:text-[#111827] cursor-pointer"
           >
             ✕
           </button>
         </div>
 
-        <form onSubmit={handleSubmit} className="p-6 space-y-3.5">
+        <form onSubmit={handleSubmit} className="p-5 space-y-3.5">
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-[#374151] mb-1">
               Agent Full Name *
             </label>
             <input
@@ -79,12 +79,12 @@ export function AddTelecallerModal({
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="e.g., Telecaller 3 - Ananya"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-[#374151] mb-1">
               Login Email *
             </label>
             <input
@@ -93,12 +93,12 @@ export function AddTelecallerModal({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="ananya@lmrdevelopers.com"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-[#374151] mb-1">
               Phone Number
             </label>
             <input
@@ -106,12 +106,12 @@ export function AddTelecallerModal({
               value={phone}
               onChange={(e) => setPhone(e.target.value)}
               placeholder="+91 98400 00004"
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
             />
           </div>
 
           <div>
-            <label className="block text-xs font-semibold text-slate-700 mb-1">
+            <label className="block text-xs font-medium text-[#374151] mb-1">
               Initial Password *
             </label>
             <input
@@ -120,7 +120,7 @@ export function AddTelecallerModal({
               minLength={6}
               value={password}
               onChange={(e) => setPassword(e.target.value)}
-              className="w-full px-3 py-2 text-sm border border-slate-300 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none"
+              className="w-full px-3 py-2 text-sm border border-[#c7cfd9] rounded-[3px] focus:border-[#08306e] focus:outline-none"
             />
           </div>
 
@@ -128,14 +128,14 @@ export function AddTelecallerModal({
             <button
               type="button"
               onClick={onClose}
-              className="px-4 py-2 text-xs font-semibold text-slate-600"
+              className="px-3.5 py-1.5 rounded-[3px] text-xs font-medium text-[#4b5563] border border-[#c7cfd9] bg-white hover:bg-[#f6f7f9] cursor-pointer"
             >
               Cancel
             </button>
             <button
               type="submit"
               disabled={saving}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 text-white hover:bg-indigo-700 disabled:opacity-60"
+              className="px-4 py-1.5 rounded-[3px] text-xs font-medium bg-[#08306e] text-white hover:bg-[#062554] disabled:opacity-60 cursor-pointer"
             >
               {saving ? 'Adding...' : 'Add Agent'}
             </button>

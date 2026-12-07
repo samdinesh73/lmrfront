@@ -27,10 +27,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
     }, 3400);
   }, []);
 
-  const colorMap: Record<ToastType, string> = {
-    success: 'bg-slate-900 text-white border-emerald-500',
-    error: 'bg-rose-950 text-white border-rose-500',
-    info: 'bg-slate-900 text-white border-indigo-500',
+  const borderMap: Record<ToastType, string> = {
+    success: 'border-l-[#16732d] text-[#111827]',
+    error: 'border-l-[#b91c1c] text-[#991b1b]',
+    info: 'border-l-[#08306e] text-[#111827]',
   };
 
   return (
@@ -40,7 +40,7 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
         {toasts.map((toast) => (
           <div
             key={toast.id}
-            className={`pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-xl shadow-lg border-l-4 text-xs font-medium transition-all ${colorMap[toast.type]}`}
+            className={`pointer-events-auto flex items-center gap-2.5 px-3.5 py-2.5 bg-white border border-[#dce1e7] border-l-[3px] rounded-[4px] shadow-sm text-xs font-medium ${borderMap[toast.type]}`}
           >
             <span className="flex-1">{toast.message}</span>
           </div>

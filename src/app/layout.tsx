@@ -3,9 +3,9 @@ import './globals.css';
 import { ToastProvider } from '@/components/ToastProvider';
 
 export const metadata: Metadata = {
-  title: 'LMR Property Developers — Real Estate Telecalling & Lead CRM',
+  title: 'LMR Property Developers — Lead & Telecalling Operations',
   description:
-    'Full-stack Real Estate CRM with Admin Control, CSV Lead Import, Telecaller Workspace, Follow-ups, and MySQL Prisma persistence.',
+    'Lead management, CSV ingestion, telecaller follow-ups, and call recording operations for LMR Property Developers.',
 };
 
 export default function RootLayout({
@@ -15,7 +15,7 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en">
-      <body className="min-h-screen flex flex-col antialiased selection:bg-indigo-100 selection:text-indigo-900">
+      <body className="min-h-screen flex flex-col antialiased bg-[#f6f7f9] text-[#111827] selection:bg-[#08306e]/10 selection:text-[#08306e]">
         <ToastProvider>{children}</ToastProvider>
       </body>
     </html>

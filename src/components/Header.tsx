@@ -11,79 +11,55 @@ interface HeaderProps {
 }
 
 export function Header({ user, onLogout, onRefresh, refreshing }: HeaderProps) {
-  const companyName =
-    process.env.NEXT_PUBLIC_COMPANY_NAME || 'LMR Property Developers';
-
   return (
-    <header className="sticky top-0 z-30 bg-white border-b border-slate-200 shadow-xs">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-3 gap-3">
-          {/* Brand */}
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <div className="w-10 h-10 rounded-xl bg-indigo-600 flex items-center justify-center text-white shadow-sm shrink-0">
-                <svg
-                  className="w-5 h-5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6"
-                  />
-                </svg>
+    <header className="sticky top-0 z-30 bg-white border-b border-[#dce1e7]">
+      <div className="max-w-[1400px] mx-auto px-4 sm:px-6 lg:px-8">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between py-2.5 gap-3">
+          {/* Brand Lockup */}
+          <div className="flex items-center gap-4">
+            <img
+              src="/lmr-logo.png"
+              alt="LMR Property Developers"
+              className="h-9 w-auto object-contain shrink-0"
+            />
+            <div className="h-6 w-px bg-[#dce1e7] hidden sm:block" />
+            <div className="hidden sm:block">
+              <div className="text-xs font-semibold text-[#111827] tracking-tight">
+                {user.role === 'ADMIN'
+                  ? 'Operations & Lead Control'
+                  : 'Telecaller Workspace'}
               </div>
-              <div>
-                <div className="flex items-center gap-2 flex-wrap">
-                  <span className="font-bold text-slate-900 text-base sm:text-lg tracking-tight">
-                    {companyName}
-                  </span>
-                  <span className="text-[11px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-100">
-                    Real Estate CRM
-                  </span>
-                </div>
-                <p className="text-xs text-slate-500 hidden sm:block">
-                  Lead Distribution, CSV Import & Telecalling Operations
-                </p>
+              <div className="text-[11px] text-[#6b7280]">
+                CRM &amp; Call Follow-Up Desk
               </div>
             </div>
           </div>
 
-          {/* Active User Role Pill & Actions */}
-          <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <div
-              className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl border text-xs font-semibold ${
-                user.role === 'ADMIN'
-                  ? 'bg-indigo-50 border-indigo-200 text-indigo-800'
-                  : 'bg-emerald-50 border-emerald-200 text-emerald-800'
-              }`}
-            >
+          {/* Account & Controls */}
+          <div className="flex flex-wrap items-center gap-2">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1.5 bg-[#f6f7f9] border border-[#dce1e7] rounded-[3px] text-xs">
               <span
-                className={`w-2 h-2 rounded-full ${
-                  user.role === 'ADMIN'
-                    ? 'bg-indigo-600'
-                    : 'bg-emerald-500 animate-pulse'
+                className={`w-1.5 h-1.5 rounded-full ${
+                  user.role === 'ADMIN' ? 'bg-[#08306e]' : 'bg-[#16732d]'
                 }`}
               />
-              <span>
-                {user.role === 'ADMIN' ? 'Admin Control' : 'Telecaller'} •{' '}
-                {user.name}
+              <span className="font-medium text-[#111827]">{user.name}</span>
+              <span className="text-[10px] uppercase tracking-wider font-semibold text-[#6b7280]">
+                {user.role === 'ADMIN' ? 'Admin' : 'Caller'}
               </span>
             </div>
 
             <button
+              type="button"
               onClick={onRefresh}
               disabled={refreshing}
-              className="inline-flex items-center gap-1.5 text-xs font-medium text-slate-600 hover:text-indigo-700 px-3 py-2 rounded-xl border border-slate-200 hover:border-indigo-200 bg-white hover:bg-indigo-50/40 transition-colors disabled:opacity-60"
+              className="inline-flex items-center gap-1.5 text-xs font-medium text-[#374151] hover:text-[#08306e] px-3 py-1.5 rounded-[3px] border border-[#c7cfd9] bg-white hover:bg-[#f6f7f9] transition-colors disabled:opacity-50 cursor-pointer"
             >
               <svg
                 className={`w-3.5 h-3.5 ${refreshing ? 'animate-spin' : ''}`}
                 fill="none"
                 stroke="currentColor"
-                strokeWidth="2"
+                strokeWidth="1.75"
                 viewBox="0 0 24 24"
               >
                 <path
@@ -92,14 +68,15 @@ export function Header({ user, onLogout, onRefresh, refreshing }: HeaderProps) {
                   d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"
                 />
               </svg>
-              Sync
+              Refresh
             </button>
 
             <button
+              type="button"
               onClick={onLogout}
-              className="inline-flex items-center gap-1.5 text-xs font-semibold text-rose-600 hover:text-rose-700 px-3 py-2 rounded-xl border border-rose-200 bg-rose-50/70 hover:bg-rose-100 transition-colors"
+              className="text-xs font-medium text-[#4b5563] hover:text-[#991b1b] px-3 py-1.5 rounded-[3px] border border-[#dce1e7] bg-white hover:bg-[#fef2f2] hover:border-[#fecaca] transition-colors cursor-pointer"
             >
-              Sign Out
+              Sign out
             </button>
           </div>
         </div>

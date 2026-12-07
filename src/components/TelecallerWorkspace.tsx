@@ -74,59 +74,70 @@ export function TelecallerWorkspace({
   ];
 
   return (
-    <section className="space-y-6">
-      {/* Telecaller Banner */}
-      <div className="bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 rounded-2xl p-5 sm:p-6 text-white shadow-md">
-        <div className="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+    <section className="space-y-5">
+      {/* Telecaller Summary Strip */}
+      <div className="bg-white border border-[#dce1e7] border-t-[3px] border-t-[#08306e] rounded-[4px]">
+        <div className="px-5 py-4 flex flex-col md:flex-row md:items-center md:justify-between gap-3">
           <div>
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-white/10 text-emerald-300 text-xs font-medium mb-2">
-              <span className="w-2 h-2 rounded-full bg-emerald-400" />
-              Active Telecaller Shift • LMR Property Developers
+            <div className="text-[11px] font-semibold uppercase tracking-wider text-[#16732d]">
+              Telecaller Workspace · LMR Property Developers
             </div>
-            <h1 className="text-xl sm:text-2xl font-bold tracking-tight">
-              Workspace: {user.name}
+            <h1 className="text-lg font-semibold text-[#111827] mt-0.5">
+              {user.name}
             </h1>
-            <p className="text-xs sm:text-sm text-slate-300 mt-1">
+            <p className="text-xs text-[#6b7280] mt-0.5">
               Prioritize today&apos;s follow-up callbacks and fresh property
-              inquiries assigned to you.
+              inquiries assigned to your queue.
             </p>
           </div>
+          <div className="text-xs text-[#6b7280] tabular-nums">
+            Total Assigned:{' '}
+            <span className="font-semibold text-[#111827]">
+              {kpis.totalAssigned}
+            </span>
+          </div>
+        </div>
 
-          <div className="grid grid-cols-3 gap-2.5 sm:gap-3">
-            <div className="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-center">
-              <div className="text-lg sm:text-xl font-bold text-amber-300">
-                {kpis.dueToday}
-              </div>
-              <div className="text-[11px] text-slate-300">Due Today</div>
+        <div className="grid grid-cols-3 divide-x divide-[#eceff3] border-t border-[#eceff3] bg-[#fafbfc]">
+          <div className="px-4 py-3">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#6b7280]">
+              Due Today
             </div>
-            <div className="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-center">
-              <div className="text-lg sm:text-xl font-bold text-indigo-300">
-                {kpis.newLeads}
-              </div>
-              <div className="text-[11px] text-slate-300">Fresh Leads</div>
+            <div className="text-xl font-semibold text-[#92400e] tabular-nums mt-0.5">
+              {kpis.dueToday}
             </div>
-            <div className="bg-white/10 border border-white/15 rounded-xl px-3.5 py-2.5 text-center">
-              <div className="text-lg sm:text-xl font-bold text-emerald-300">
-                {kpis.callsToday}
-              </div>
-              <div className="text-[11px] text-slate-300">Calls Today</div>
+          </div>
+          <div className="px-4 py-3">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#6b7280]">
+              Fresh Leads
+            </div>
+            <div className="text-xl font-semibold text-[#08306e] tabular-nums mt-0.5">
+              {kpis.newLeads}
+            </div>
+          </div>
+          <div className="px-4 py-3">
+            <div className="text-[11px] font-medium uppercase tracking-wider text-[#6b7280]">
+              Calls Today
+            </div>
+            <div className="text-xl font-semibold text-[#16732d] tabular-nums mt-0.5">
+              {kpis.callsToday}
             </div>
           </div>
         </div>
       </div>
 
       {/* Queue Filter Tabs & Search */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
-        <div className="flex flex-wrap items-center gap-1.5">
+      <div className="bg-white border border-[#dce1e7] rounded-[4px] px-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="flex flex-wrap items-center gap-5">
           {tabs.map((tab) => (
             <button
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`px-3.5 py-2 rounded-xl text-xs font-semibold transition-all ${
+              className={`py-3 text-xs font-medium border-b-2 transition-colors ${
                 activeTab === tab.key
-                  ? 'bg-indigo-600 text-white shadow-xs'
-                  : 'bg-slate-100 text-slate-600 hover:bg-slate-200'
+                  ? 'border-[#08306e] text-[#08306e] font-semibold'
+                  : 'border-transparent text-[#4b5563] hover:text-[#111827]'
               }`}
             >
               {tab.label}
@@ -134,9 +145,9 @@ export function TelecallerWorkspace({
           ))}
         </div>
 
-        <div className="relative w-full sm:w-64">
+        <div className="relative w-full sm:w-64 py-2 sm:py-0">
           <svg
-            className="w-4 h-4 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2"
+            className="w-3.5 h-3.5 text-[#6b7280] absolute left-2.5 top-1/2 -translate-y-1/2"
             fill="none"
             stroke="currentColor"
             strokeWidth="2"
@@ -153,17 +164,17 @@ export function TelecallerWorkspace({
             value={search}
             onChange={(e) => setSearch(e.target.value)}
             placeholder="Filter my queue..."
-            className="w-full pl-9 pr-3 py-2 text-xs sm:text-sm bg-slate-50 border border-slate-200 rounded-xl focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white"
+            className="w-full pl-8 pr-3 py-1.5 text-xs bg-[#f6f7f9] border border-[#c7cfd9] rounded-[3px] text-[#111827] placeholder-[#9ca3af] focus:outline-none focus:border-[#08306e] focus:bg-white"
           />
         </div>
       </div>
 
       {/* Leads Grid */}
       {queueLeads.length === 0 ? (
-        <div className="bg-white rounded-2xl border border-slate-200 p-12 text-center">
-          <div className="w-12 h-12 rounded-full bg-emerald-50 text-emerald-600 mx-auto flex items-center justify-center mb-3">
+        <div className="bg-white rounded-[4px] border border-[#dce1e7] p-10 text-center">
+          <div className="w-9 h-9 rounded-[3px] bg-[#edf7ef] border border-[#c6e5cc] text-[#16732d] mx-auto flex items-center justify-center mb-2.5">
             <svg
-              className="w-6 h-6"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -176,10 +187,10 @@ export function TelecallerWorkspace({
               />
             </svg>
           </div>
-          <h3 className="text-base font-bold text-slate-900">Queue Clear!</h3>
-          <p className="text-xs text-slate-500 mt-1 max-w-md mx-auto">
+          <h3 className="text-sm font-semibold text-[#111827]">Queue Clear</h3>
+          <p className="text-xs text-[#6b7280] mt-1 max-w-md mx-auto">
             No leads match this filter right now. Switch tabs above or ask the
-            Admin to assign more imported leads to your queue.
+            Admin to assign more leads to your queue.
           </p>
         </div>
       ) : (
@@ -192,24 +203,22 @@ export function TelecallerWorkspace({
               <div
                 key={lead.id}
                 onClick={() => setDetailsLead(lead)}
-                className={`cursor-pointer bg-white rounded-2xl border shadow-xs hover:shadow-md transition-all p-5 flex flex-col justify-between gap-4 ${
-                  dueToday
-                    ? 'border-indigo-300 ring-1 ring-indigo-100'
-                    : 'border-slate-200'
+                className={`cursor-pointer bg-white rounded-[4px] border border-[#dce1e7] hover:border-[#adb7c4] transition-colors p-4 flex flex-col justify-between gap-3.5 ${
+                  dueToday ? 'border-l-[3px] border-l-[#08306e]' : ''
                 }`}
               >
                 <div className="space-y-3">
                   <div className="flex items-start justify-between gap-2">
-                    <div>
-                      <h3 className="font-bold text-slate-900 hover:text-indigo-600 text-base">
+                    <div className="min-w-0">
+                      <h3 className="font-semibold text-[#111827] hover:text-[#08306e] text-sm truncate">
                         {lead.name}
                       </h3>
-                      <p className="text-xs font-medium text-slate-500 mt-0.5">
-                        {lead.phone} •{' '}
-                        <span className="text-slate-400">{lead.source}</span>
+                      <p className="text-xs text-[#4b5563] tabular-nums mt-0.5">
+                        {lead.phone} ·{' '}
+                        <span className="text-[#6b7280]">{lead.source}</span>
                       </p>
                       {lead.email && (
-                        <p className="text-[11px] text-indigo-600 mt-0.5 truncate">
+                        <p className="text-[11px] text-[#08306e] mt-0.5 truncate">
                           {lead.email}
                         </p>
                       )}
@@ -217,22 +226,22 @@ export function TelecallerWorkspace({
                     <StatusBadge status={lead.status} />
                   </div>
 
-                  <div className="bg-slate-50 rounded-xl p-3 border border-slate-100 space-y-1.5">
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500">Interest:</span>
-                      <span className="font-semibold text-slate-800">
+                  <div className="bg-[#fafbfc] rounded-[3px] p-2.5 border border-[#eceff3] space-y-1">
+                    <div className="flex items-center justify-between text-xs gap-2">
+                      <span className="text-[#6b7280]">Interest</span>
+                      <span className="font-medium text-[#111827] text-right truncate">
                         {lead.propertyInterest}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500">Budget:</span>
-                      <span className="font-bold text-emerald-700">
+                    <div className="flex items-center justify-between text-xs gap-2">
+                      <span className="text-[#6b7280]">Budget</span>
+                      <span className="font-semibold text-[#16732d] tabular-nums">
                         {lead.budget}
                       </span>
                     </div>
-                    <div className="flex items-center justify-between text-xs">
-                      <span className="text-slate-500">Location:</span>
-                      <span className="font-medium text-slate-700">
+                    <div className="flex items-center justify-between text-xs gap-2">
+                      <span className="text-[#6b7280]">Location</span>
+                      <span className="font-medium text-[#374151] text-right truncate">
                         {lead.location}
                       </span>
                     </div>
@@ -246,15 +255,15 @@ export function TelecallerWorkspace({
                         .map((f, idx) => (
                           <span
                             key={`${f.key}-${idx}`}
-                            className="text-[10px] px-2 py-0.5 rounded-md bg-indigo-50 text-indigo-700 border border-indigo-100"
+                            className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#f1f4f7] text-[#374151] border border-[#dce1e7]"
                             title={`${f.label}: ${f.value}`}
                           >
                             {f.value}
                           </span>
                         ))}
                       {lead.extraData.length > 4 && (
-                        <span className="text-[10px] px-2 py-0.5 rounded-md bg-slate-100 text-slate-600">
-                          +{lead.extraData.length - 4} more columns
+                        <span className="text-[10px] px-1.5 py-0.5 rounded-[3px] bg-[#f6f7f9] text-[#6b7280] border border-[#dce1e7]">
+                          +{lead.extraData.length - 4} more
                         </span>
                       )}
                     </div>
@@ -262,52 +271,50 @@ export function TelecallerWorkspace({
 
                   {lead.nextFollowUp && (
                     <div
-                      className={`flex items-center gap-2 text-xs px-3 py-2 rounded-xl ${
+                      className={`text-xs px-2.5 py-1.5 rounded-[3px] tabular-nums ${
                         dueToday
-                          ? 'bg-amber-50 text-amber-800 border border-amber-200/70 font-semibold'
-                          : 'bg-slate-50 text-slate-600'
+                          ? 'bg-[#fefce8] text-[#854d0e] border border-[#fde68a] font-medium'
+                          : 'bg-[#fafbfc] text-[#4b5563] border border-[#eceff3]'
                       }`}
                     >
-                      <span>
-                        {dueToday ? 'Due Today:' : 'Scheduled:'}{' '}
-                        {formatDisplayDateTime(lead.nextFollowUp)}
-                      </span>
+                      {dueToday ? 'Due Today:' : 'Scheduled:'}{' '}
+                      {formatDisplayDateTime(lead.nextFollowUp)}
                     </div>
                   )}
 
-                  <div className="text-xs text-slate-600 bg-slate-50/60 rounded-lg p-2.5 border border-dashed border-slate-200">
+                  <div className="text-xs text-[#4b5563] bg-[#fafbfc] rounded-[3px] p-2.5 border border-[#eceff3]">
                     {latestLog ? (
                       <>
-                        <span className="font-semibold text-slate-700">
+                        <span className="font-medium text-[#111827]">
                           Last note:
                         </span>{' '}
                         &ldquo;{latestLog.note}&rdquo;
                       </>
                     ) : (
-                      <span className="text-slate-400 italic">
-                        No calls made yet. Ready for initial pitch.
+                      <span className="text-[#9ca3af] italic">
+                        No calls recorded yet. Ready for initial pitch.
                       </span>
                     )}
                   </div>
                 </div>
 
                 <div
-                  className="pt-2 border-t border-slate-100 flex items-center gap-2"
+                  className="pt-2.5 border-t border-[#eceff3] flex items-center gap-2"
                   onClick={(e) => e.stopPropagation()}
                 >
                   <button
                     type="button"
                     onClick={() => setDetailsLead(lead)}
-                    className="py-2.5 px-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 text-xs font-semibold transition-colors"
+                    className="py-2 px-3 rounded-[3px] bg-white hover:bg-[#f6f7f9] text-[#374151] border border-[#c7cfd9] text-xs font-medium transition-colors"
                   >
                     Details ({lead.callLogs.length})
                   </button>
                   <button
                     type="button"
                     onClick={() => setActiveLead(lead)}
-                    className="flex-1 inline-flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold shadow-xs transition-colors"
+                    className="flex-1 inline-flex items-center justify-center gap-1.5 py-2 px-3 rounded-[3px] bg-[#08306e] hover:bg-[#062554] text-white text-xs font-medium transition-colors"
                   >
-                    Call & Log Follow-up
+                    Call &amp; Log Follow-up
                   </button>
                 </div>
               </div>

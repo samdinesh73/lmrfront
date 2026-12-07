@@ -2,31 +2,37 @@ import type { LeadStatus } from '@/types/crm';
 
 export const LEAD_STATUS_META: Record<
   LeadStatus,
-  { label: string; badgeClass: string }
+  { label: string; dotClass: string; badgeClass: string }
 > = {
   NEW: {
     label: 'New',
-    badgeClass: 'bg-sky-50 text-sky-700 border-sky-200',
+    dotClass: 'bg-[#08306e]',
+    badgeClass: 'bg-[#f4f6f9] text-[#08306e] border-[#cdd6e4]',
   },
   FOLLOW_UP: {
     label: 'Follow-up',
-    badgeClass: 'bg-amber-50 text-amber-700 border-amber-200',
+    dotClass: 'bg-[#b45309]',
+    badgeClass: 'bg-[#faf8f4] text-[#78350f] border-[#e5dcc8]',
   },
   INTERESTED: {
     label: 'Interested',
-    badgeClass: 'bg-indigo-50 text-indigo-700 border-indigo-200',
+    dotClass: 'bg-[#08306e]',
+    badgeClass: 'bg-[#f0f4fa] text-[#08306e] border-[#c5d2e8]',
   },
   SITE_VISIT: {
     label: 'Site Visit',
-    badgeClass: 'bg-purple-50 text-purple-700 border-purple-200',
+    dotClass: 'bg-[#16732d]',
+    badgeClass: 'bg-[#f3f8f4] text-[#16732d] border-[#c6decb]',
   },
   CLOSED: {
     label: 'Closed',
-    badgeClass: 'bg-emerald-50 text-emerald-700 border-emerald-200',
+    dotClass: 'bg-[#16732d]',
+    badgeClass: 'bg-[#eef6f0] text-[#115a23] border-[#b7d6bf]',
   },
   NOT_INTERESTED: {
     label: 'Not Interested',
-    badgeClass: 'bg-slate-100 text-slate-600 border-slate-200',
+    dotClass: 'bg-[#9ca3af]',
+    badgeClass: 'bg-[#f3f4f6] text-[#4b5563] border-[#d1d5db]',
   },
 };
 

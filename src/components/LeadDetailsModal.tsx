@@ -82,29 +82,32 @@ export function LeadDetailsModal({
 
   return (
     <div
-      className="fixed inset-0 z-40 bg-slate-900/60 backdrop-blur-xs flex items-center justify-center p-4 overflow-y-auto"
+      className="fixed inset-0 z-40 bg-[#0f172a]/40 flex items-center justify-center p-4 overflow-y-auto"
       onClick={onClose}
     >
       <div
-        className="bg-white rounded-2xl border border-slate-200 shadow-2xl max-w-2xl w-full overflow-hidden my-auto"
+        className="bg-white border border-[#c7cfd9] border-t-[3px] border-t-[#08306e] rounded-[4px] shadow-lg max-w-2xl w-full overflow-hidden my-auto"
         onClick={(e) => e.stopPropagation()}
       >
-        {/* Top Header */}
-        <div className="px-6 py-4 bg-slate-900 text-white flex items-start justify-between gap-4">
+        {/* Clean Architectural Header */}
+        <div className="px-5 py-4 border-b border-[#dce1e7] flex items-start justify-between gap-4 bg-[#fafbfc]">
           <div className="space-y-1">
             <div className="flex flex-wrap items-center gap-2">
-              <span className="text-[11px] uppercase tracking-wider font-semibold px-2 py-0.5 rounded-md bg-indigo-500/20 text-indigo-200 border border-indigo-400/30">
+              <span className="text-[11px] font-mono font-semibold text-[#08306e]">
                 {detailedLead.leadCode}
               </span>
-              <span className="text-[11px] font-medium px-2 py-0.5 rounded-md bg-white/10 text-slate-200">
+              <span className="text-[#cbd5e1]">/</span>
+              <span className="text-[11px] font-medium text-[#6b7280]">
                 {detailedLead.source}
               </span>
               {loadingFresh && (
-                <span className="text-[10px] text-slate-400">Syncing...</span>
+                <span className="text-[11px] text-[#6b7280]">Syncing...</span>
               )}
             </div>
-            <div className="flex flex-wrap items-center gap-2.5 pt-0.5">
-              <h3 className="text-lg font-bold">{detailedLead.name}</h3>
+            <div className="flex flex-wrap items-center gap-2.5">
+              <h3 className="text-base font-semibold text-[#111827]">
+                {detailedLead.name}
+              </h3>
               <StatusBadge status={detailedLead.status} />
             </div>
           </div>
@@ -113,10 +116,10 @@ export function LeadDetailsModal({
             type="button"
             onClick={onClose}
             aria-label="Close lead details"
-            className="p-2 rounded-xl text-slate-400 hover:text-white hover:bg-white/10 transition-colors"
+            className="p-1.5 rounded-[3px] text-[#6b7280] hover:text-[#111827] hover:bg-[#e5e7eb]/50 transition-colors cursor-pointer"
           >
             <svg
-              className="w-5 h-5"
+              className="w-4 h-4"
               fill="none"
               stroke="currentColor"
               strokeWidth="2"
@@ -132,20 +135,20 @@ export function LeadDetailsModal({
         </div>
 
         {/* Body */}
-        <div className="p-6 space-y-5 max-h-[78vh] overflow-y-auto">
-          {/* Contact Bar */}
-          <div className="bg-slate-50 rounded-xl p-4 border border-slate-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+        <div className="p-5 space-y-5 max-h-[78vh] overflow-y-auto">
+          {/* Contact Strip */}
+          <div className="bg-[#f6f7f9] rounded-[3px] p-3.5 border border-[#dce1e7] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
             <div>
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
+              <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
                 Primary Contact
               </div>
-              <div className="text-base font-bold text-slate-900 mt-0.5">
+              <div className="text-sm font-semibold text-[#111827] tabular-nums mt-0.5">
                 {detailedLead.phone}
               </div>
               {detailedLead.email && (
                 <a
                   href={`mailto:${detailedLead.email}`}
-                  className="text-xs font-medium text-indigo-600 hover:underline mt-0.5 inline-block"
+                  className="text-xs font-medium text-[#08306e] hover:underline mt-0.5 inline-block"
                 >
                   {detailedLead.email}
                 </a>
@@ -156,160 +159,134 @@ export function LeadDetailsModal({
               <button
                 type="button"
                 onClick={handleCopyPhone}
-                className="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-slate-200 text-slate-700 hover:bg-slate-100 transition-colors"
+                className="px-3 py-1.5 rounded-[3px] text-xs font-medium bg-white border border-[#c7cfd9] text-[#374151] hover:bg-[#f1f4f7] transition-colors cursor-pointer"
               >
                 Copy Phone
               </button>
               <a
                 href={`tel:${cleanPhone}`}
-                className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-emerald-600 hover:bg-emerald-700 text-white shadow-xs transition-colors"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[3px] text-xs font-medium bg-[#16732d] hover:bg-[#115a23] text-white transition-colors"
               >
-                <svg
-                  className="w-3.5 h-3.5"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="2"
-                  viewBox="0 0 24 24"
-                >
-                  <path
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                    d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"
-                  />
-                </svg>
-                Dial Now
+                Dial Number
               </a>
             </div>
           </div>
 
-          {/* Complete Property & CRM Metadata Grid */}
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Property Interest
+          {/* Core Property Metadata */}
+          <div className="border border-[#dce1e7] rounded-[3px] grid grid-cols-1 sm:grid-cols-2 divide-y sm:divide-y-0 sm:divide-x divide-[#eceff3]">
+            <div className="divide-y divide-[#eceff3]">
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Property Interest
+                </div>
+                <div className="text-xs font-semibold text-[#111827] mt-1">
+                  {detailedLead.propertyInterest}
+                </div>
               </div>
-              <div className="text-sm font-semibold text-slate-900 mt-1">
-                {detailedLead.propertyInterest}
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Location
+                </div>
+                <div className="text-xs font-medium text-[#111827] mt-1">
+                  {detailedLead.location}
+                </div>
+              </div>
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Assigned Telecaller
+                </div>
+                {role === 'ADMIN' && onAssign ? (
+                  <select
+                    disabled={assigning}
+                    value={
+                      detailedLead.assignedToId
+                        ? String(detailedLead.assignedToId)
+                        : ''
+                    }
+                    onChange={(e) => handleAssigneeChange(e.target.value)}
+                    className="mt-1.5 w-full text-xs font-medium rounded-[3px] px-2.5 py-1.5 border border-[#c7cfd9] bg-white text-[#111827] focus:outline-none focus:border-[#08306e]"
+                  >
+                    <option value="">-- Unassigned --</option>
+                    {agents.map((a) => (
+                      <option key={a.id} value={String(a.id)}>
+                        {a.name}
+                      </option>
+                    ))}
+                  </select>
+                ) : (
+                  <div className="text-xs font-medium text-[#111827] mt-1">
+                    {detailedLead.assignedTo
+                      ? detailedLead.assignedTo.name
+                      : 'Unassigned'}
+                  </div>
+                )}
               </div>
             </div>
 
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Budget
+            <div className="divide-y divide-[#eceff3]">
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Budget
+                </div>
+                <div className="text-xs font-semibold text-[#16732d] mt-1">
+                  {detailedLead.budget}
+                </div>
               </div>
-              <div className="text-sm font-bold text-emerald-700 mt-1">
-                {detailedLead.budget}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Preferred Location
-              </div>
-              <div className="text-sm font-medium text-slate-800 mt-1">
-                {detailedLead.location}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Next Follow-up
-              </div>
-              <div
-                className={`text-sm font-semibold mt-1 ${
-                  dueToday
-                    ? 'text-indigo-700'
-                    : detailedLead.nextFollowUp
-                    ? 'text-slate-800'
-                    : 'text-slate-400 italic font-normal'
-                }`}
-              >
-                {detailedLead.nextFollowUp
-                  ? `${dueToday ? 'Due Today • ' : ''}${formatDisplayDateTime(
-                      detailedLead.nextFollowUp
-                    )}`
-                  : 'Not scheduled'}
-              </div>
-            </div>
-
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Assigned Telecaller
-              </div>
-              {role === 'ADMIN' && onAssign ? (
-                <select
-                  disabled={assigning}
-                  value={
-                    detailedLead.assignedToId
-                      ? String(detailedLead.assignedToId)
-                      : ''
-                  }
-                  onChange={(e) => handleAssigneeChange(e.target.value)}
-                  className="mt-1.5 w-full text-xs font-medium rounded-lg px-2.5 py-2 border border-slate-300 bg-slate-50 text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Next Follow-up
+                </div>
+                <div
+                  className={`text-xs mt-1 tabular-nums ${
+                    dueToday
+                      ? 'font-semibold text-[#08306e]'
+                      : detailedLead.nextFollowUp
+                      ? 'font-medium text-[#111827]'
+                      : 'text-[#9ca3af]'
+                  }`}
                 >
-                  <option value="">-- Unassigned --</option>
-                  {agents.map((a) => (
-                    <option key={a.id} value={String(a.id)}>
-                      {a.name}
-                    </option>
-                  ))}
-                </select>
-              ) : (
-                <div className="text-sm font-medium text-slate-800 mt-1">
-                  {detailedLead.assignedTo
-                    ? detailedLead.assignedTo.name
-                    : 'Unassigned'}
+                  {detailedLead.nextFollowUp
+                    ? `${dueToday ? 'Due Today · ' : ''}${formatDisplayDateTime(
+                        detailedLead.nextFollowUp
+                      )}`
+                    : 'Not scheduled'}
                 </div>
-              )}
-            </div>
-
-            <div className="p-3.5 rounded-xl border border-slate-200 bg-white">
-              <div className="text-[11px] font-semibold uppercase tracking-wider text-slate-400">
-                Lead Timeline
               </div>
-              <div className="text-xs text-slate-600 mt-1 space-y-0.5">
-                <div>
-                  Created:{' '}
-                  <span className="font-medium text-slate-800">
-                    {formatDisplayDateTime(detailedLead.createdAt)}
-                  </span>
+              <div className="p-3">
+                <div className="text-[10px] font-semibold uppercase tracking-wider text-[#6b7280]">
+                  Record Timestamps
                 </div>
-                <div>
-                  Updated:{' '}
-                  <span className="font-medium text-slate-800">
-                    {formatDisplayDateTime(detailedLead.updatedAt)}
-                  </span>
+                <div className="text-[11px] text-[#4b5563] mt-1 space-y-0.5 tabular-nums">
+                  <div>
+                    Created: {formatDisplayDateTime(detailedLead.createdAt)}
+                  </div>
+                  <div>
+                    Updated: {formatDisplayDateTime(detailedLead.updatedAt)}
+                  </div>
                 </div>
               </div>
             </div>
           </div>
 
-          {/* Imported CSV Extra Columns & Questionnaire Details */}
+          {/* Imported CSV Columns */}
           {Array.isArray(detailedLead.extraData) &&
             detailedLead.extraData.length > 0 && (
-              <div className="pt-2 border-t border-slate-200">
-                <div className="flex items-center justify-between mb-3">
-                  <h4 className="text-xs font-bold uppercase tracking-wider text-indigo-600">
-                    Imported CSV Fields & Extra Columns (
-                    {detailedLead.extraData.length})
-                  </h4>
-                </div>
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <h4 className="text-[11px] font-semibold uppercase tracking-wider text-[#4b5563] mb-2">
+                  Imported CSV Fields ({detailedLead.extraData.length})
+                </h4>
+                <div className="border border-[#dce1e7] rounded-[3px] divide-y divide-[#eceff3]">
                   {detailedLead.extraData.map((item, idx) => (
                     <div
                       key={`${item.key}-${idx}`}
-                      className="p-3 rounded-xl bg-indigo-50/40 border border-indigo-100"
+                      className="px-3 py-2 grid grid-cols-1 sm:grid-cols-12 gap-1 sm:gap-3 text-xs"
                     >
-                      <div className="text-[11px] font-semibold text-slate-500 leading-snug">
+                      <div className="sm:col-span-5 text-[#6b7280] font-medium">
                         {item.label}
                       </div>
-                      <div className="text-xs font-semibold text-slate-900 mt-1 break-words">
-                        {item.value ? (
-                          item.value
-                        ) : (
-                          <span className="text-slate-400 italic font-normal">
-                            Not provided
-                          </span>
+                      <div className="sm:col-span-7 text-[#111827] font-medium break-words">
+                        {item.value || (
+                          <span className="text-[#9ca3af]">—</span>
                         )}
                       </div>
                     </div>
@@ -318,53 +295,50 @@ export function LeadDetailsModal({
               </div>
             )}
 
-          {/* Complete Call & Follow-up History */}
-          <div className="pt-2 border-t border-slate-200">
-            <div className="flex items-center justify-between mb-3">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-slate-500">
-                Call & Follow-up History ({detailedLead.callLogs.length})
-              </h4>
-            </div>
+          {/* Call & Follow-up History */}
+          <div>
+            <h4 className="text-[11px] font-semibold uppercase tracking-wider text-[#4b5563] mb-2">
+              Call &amp; Follow-up History ({detailedLead.callLogs.length})
+            </h4>
 
-            <div className="space-y-3 max-h-56 overflow-y-auto pr-1">
+            <div className="space-y-2.5 max-h-60 overflow-y-auto pr-1">
               {detailedLead.callLogs.length === 0 ? (
-                <p className="text-xs text-slate-400 italic py-3 text-center bg-slate-50 rounded-xl border border-dashed border-slate-200">
+                <p className="text-xs text-[#6b7280] py-4 text-center bg-[#fafbfc] rounded-[3px] border border-dashed border-[#dce1e7]">
                   No call logs recorded for this lead yet.
                 </p>
               ) : (
                 detailedLead.callLogs.map((log) => (
                   <div
                     key={log.id}
-                    className="p-3.5 rounded-xl bg-slate-50 border border-slate-200/70 space-y-1.5"
+                    className="p-3 rounded-[3px] bg-[#fafbfc] border border-[#dce1e7] space-y-1.5"
                   >
-                    <div className="flex items-center justify-between text-[11px]">
-                      <span className="font-bold text-slate-800">
+                    <div className="flex flex-wrap items-center justify-between gap-2 text-[11px]">
+                      <span className="font-semibold text-[#111827]">
                         {log.agentName}
                       </span>
-                      <span className="text-slate-400">
-                        {formatDisplayDateTime(log.calledAt)} • Duration:{' '}
-                        {log.duration}
+                      <span className="text-[#6b7280] tabular-nums">
+                        {formatDisplayDateTime(log.calledAt)} · {log.duration}
                       </span>
                     </div>
                     <div className="flex items-center gap-2">
                       <StatusBadge status={log.statusAfter} />
                       {log.callType && log.callType !== 'MANUAL' && (
-                        <span className="text-[10px] font-semibold px-2 py-0.5 rounded-full bg-indigo-50 text-indigo-700 border border-indigo-200">
-                          Mobile • {log.callType}
+                        <span className="text-[10px] font-medium px-1.5 py-0.5 rounded-[2px] bg-[#f1f4f7] text-[#374151] border border-[#dce1e7]">
+                          Mobile · {log.callType}
                         </span>
                       )}
                     </div>
-                    <p className="text-xs text-slate-700 pt-1">{log.note}</p>
+                    <p className="text-xs text-[#374151] pt-0.5">{log.note}</p>
                     {log.recordingPath && (
-                      <div className="mt-2 pt-2 border-t border-slate-200/70 space-y-1.5">
+                      <div className="mt-2 pt-2 border-t border-[#e5e7eb] space-y-1.5">
                         <div className="flex items-center justify-between text-[11px]">
-                          <span className="font-semibold text-emerald-700">
+                          <span className="font-medium text-[#16732d]">
                             Call Recording Attached
                           </span>
                           <a
                             href={getRecordingStreamUrl(log.id)}
                             download={log.recordingPath}
-                            className="text-indigo-600 hover:underline font-semibold"
+                            className="text-[#08306e] hover:underline font-medium"
                           >
                             Download Audio
                           </a>
@@ -385,11 +359,11 @@ export function LeadDetailsModal({
         </div>
 
         {/* Footer */}
-        <div className="px-6 py-3.5 bg-slate-50 border-t border-slate-200 flex items-center justify-end gap-2.5">
+        <div className="px-5 py-3 bg-[#fafbfc] border-t border-[#dce1e7] flex items-center justify-end gap-2">
           <button
             type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl text-xs font-semibold text-slate-600 hover:bg-slate-200/70 transition-colors"
+            className="px-3.5 py-1.5 rounded-[3px] text-xs font-medium text-[#374151] border border-[#c7cfd9] bg-white hover:bg-[#f1f4f7] transition-colors cursor-pointer"
           >
             Close
           </button>
@@ -401,9 +375,9 @@ export function LeadDetailsModal({
                 onClose();
                 onOpenCallModal(target);
               }}
-              className="px-4 py-2 rounded-xl text-xs font-semibold bg-indigo-600 hover:bg-indigo-700 text-white shadow-xs transition-colors"
+              className="px-4 py-1.5 rounded-[3px] text-xs font-medium bg-[#08306e] hover:bg-[#062554] text-white transition-colors cursor-pointer"
             >
-              Call & Log Follow-up
+              Call &amp; Log Follow-up
             </button>
           )}
         </div>

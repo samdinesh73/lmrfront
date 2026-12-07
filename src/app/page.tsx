@@ -115,11 +115,11 @@ export default function HomePage() {
 
   if (authChecking) {
     return (
-      <div className="min-h-screen flex items-center justify-center bg-slate-50">
-        <div className="text-center space-y-2">
-          <div className="w-8 h-8 border-4 border-indigo-600 border-t-transparent rounded-full animate-spin mx-auto" />
-          <p className="text-xs font-medium text-slate-500">
-            Loading LMR Property Developers CRM...
+      <div className="min-h-screen flex items-center justify-center bg-[#f6f7f9]">
+        <div className="text-center space-y-2.5">
+          <div className="w-6 h-6 border-2 border-[#08306e] border-t-transparent rounded-full animate-spin mx-auto" />
+          <p className="text-xs font-medium text-[#6b7280]">
+            Loading LMR Operations...
           </p>
         </div>
       </div>
@@ -139,7 +139,7 @@ export default function HomePage() {
         refreshing={refreshing}
       />
 
-      <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+      <main className="flex-1 max-w-[1400px] w-full mx-auto px-4 sm:px-6 lg:px-8 py-5">
         {user.role === 'ADMIN' ? (
           <AdminDashboard
             leads={leads}
